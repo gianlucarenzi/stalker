@@ -162,9 +162,9 @@ PYTHON3=$(which python3)
 # Official KiCad 5 symbol libraries for eeplot: the system ones (e.g. Debian
 # 11), otherwise a copy taken once from the KiCad 5 AppImage
 KICAD5_SYMBOLS=/usr/share/kicad/library
-if [ ! -d "${KICAD5_SYMBOLS}" ]; then
+if [ ! -f "${KICAD5_SYMBOLS}/power.lib" ]; then
 	KICAD5_SYMBOLS=${HOME}/.cache/kicad5/library
-	if [ ! -d "${KICAD5_SYMBOLS}" ] && command -v kicad5 >/dev/null 2>&1; then
+	if [ ! -f "${KICAD5_SYMBOLS}/power.lib" ] && command -v kicad5 >/dev/null 2>&1; then
 		echo "Copying the KiCad 5 symbol libraries from the AppImage..."
 		kicad5 --python -c 'import os, shutil, sys; shutil.copytree(os.environ["KICAD_SYMBOL_DIR"], sys.argv[1] + ".partial"); os.rename(sys.argv[1] + ".partial", sys.argv[1])' "${KICAD5_SYMBOLS}"
 	fi
